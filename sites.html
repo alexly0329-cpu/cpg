@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site timelines | Grid</title>
+  <meta name="description" content="Planned projects and old power plants in Connecticut: what happened at each site, and what is still open.">
+  <script>(()=>{let s;try{s=localStorage.getItem('grid-ohio-theme')}catch{}document.documentElement.dataset.theme=['light','dark'].includes(s)?s:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})();</script>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sites.css">
+</head>
+<body class="state">
+  <header>
+    <span class="wordmark">GRID</span>
+    <div class="actions">
+      <a href="./">Plant map</a>
+      <button type="button" id="all" hidden>All sites</button>
+      <button type="button" id="theme"></button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div id="map" aria-label="Map"></div>
+    <div class="title">
+      <p id="kicker">Connecticut</p>
+      <h1 id="name">Choose a site</h1>
+      <p id="sub" role="status">Loading sites…</p>
+    </div>
+    <p id="hint" role="status" hidden></p>
+    <div class="tools" id="tools" hidden>
+      <select id="tool" aria-label="Draw on the map"><option value="">Draw on the map</option></select>
+      <button type="button" id="finish" hidden>Finish</button>
+      <button type="button" id="undo">Undo</button>
+      <button type="button" id="base"></button>
+    </div>
+  </main>
+
+  <section class="time" aria-label="Site timeline">
+    <div class="time-head">
+      <div class="seg" id="tracks" role="group" aria-label="Which timeline" hidden></div>
+      <p id="note"></p>
+      <div class="marks" id="marks" hidden>
+        <span><i class="mark"></i>Happened</span>
+        <span class="moved"><i class="mark"></i>Setback</span>
+        <span class="gap"><i class="mark"></i>No date</span>
+        <span class="next"><i class="mark"></i>Planned</span>
+      </div>
+    </div>
+    <ol id="events"></ol>
+    <div id="detail" role="status"></div>
+  </section>
+
+  <aside id="side" aria-label="Site analysis"></aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js" integrity="sha384-5+cfbwT0iiub6VsQAdn6yz16nr6sDiQoHx6tm4O8OVYXHYOxcffFmCJBL0dgdvGp" crossorigin="anonymous"></script>
+  <script src="common.js"></script>
+  <script src="geometry.js"></script>
+  <script src="power.js"></script>
+  <script src="research.js"></script>
+  <script src="sites.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connecticut power plants | Grid</title>
+  <meta name="description" content="Connecticut's operating power plants, sized by capacity and colored by fuel.">
+  <script>(()=>{let s;try{s=localStorage.getItem('grid-ohio-theme')}catch{}document.documentElement.dataset.theme=['light','dark'].includes(s)?s:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})();</script>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="map" aria-label="Map of Connecticut power plants"></main>
+
+  <header>
+    <span class="wordmark">GRID</span>
+    <div class="actions">
+      <a href="sites.html">Sites</a>
+      <button type="button" id="open-list" aria-expanded="false" aria-controls="panel">All plants</button>
+      <button type="button" id="theme"></button>
+    </div>
+  </header>
+
+  <section class="read">
+    <h1>Connecticut power plants / October 2026</h1>
+    <p id="big"></p>
+    <p id="line" role="status">Loading plants…</p>
+    <ul id="five"></ul>
+  </section>
+
+  <div class="pick" id="pick" role="group" aria-label="Fuel"></div>
+  <p class="source">Source: <a href="https://www.eia.gov/electricity/data/eia860m/">EIA-860M</a>. Nameplate capacity, in service only. <span id="mapped"></span></p>
+
+  <aside id="panel" aria-labelledby="panel-title" hidden>
+    <div class="panel-head">
+      <h2 id="panel-title">All plants</h2>
+      <button type="button" id="close-list">Close</button>
+    </div>
+    <fieldset id="checks"><legend>Show these fuels</legend></fieldset>
+    <table>
+      <thead><tr><th scope="col">Plant</th><th scope="col">Fuel</th><th scope="col">MW</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js" integrity="sha384-5+cfbwT0iiub6VsQAdn6yz16nr6sDiQoHx6tm4O8OVYXHYOxcffFmCJBL0dgdvGp" crossorigin="anonymous"></script>
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+/* The stalled projects view of the home page. Loaded after style.css. */
+.dot { flex: none; display: inline-block; width: 11px; height: 11px; margin-right: 8px; border-radius: 50%; background: var(--gas); box-shadow: 0 0 0 1px var(--ink-3); }
+.dot.stuck { background: var(--nuclear); }
+#groups .dot { margin-right: 0; }
+
+/* This view uses the whole country, so the fade behind the text stops sooner. */
+body.stalled .scrim { background: linear-gradient(90deg, var(--paper) 200px, color-mix(in srgb, var(--paper) 88%, transparent) 420px, transparent 500px); }
+
+#project-panel .panel-head { gap: 16px; }
+.project-list { list-style: none; }
+.project-list li { border-bottom: 1px solid var(--line); }
+.project-list button { width: 100%; padding: 14px 0; border: 0; background: none; text-align: left; }
+.project-list button:hover .name { text-decoration: underline; }
+.project-list button:focus-visible { outline-offset: -3px; }
+.name, .about, .bar, .dates span { display: block; }
+.name { font-size: 18px; font-weight: 500; }
+.about { font-size: 15px; color: var(--ink-3); }
+.status { display: flex; align-items: center; font-size: 15px; }
+
+.bar { position: relative; height: 26px; margin-top: 4px; }
+.bar i { position: absolute; }
+.bar .rail { left: 0; right: 0; top: 12px; height: 1px; background: var(--line); }
+.bar .slip { top: 10px; height: 5px; background: var(--accent); }
+.bar .first, .bar .last { top: 6px; width: 13px; height: 13px; margin-left: -6px; border: 2px solid var(--accent); background: var(--paper); }
+.bar .last { background: var(--accent); }
+.dates { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--ink-3); }
+.dates span:last-child { font-weight: 600; color: var(--ink); }
+
+.project { padding-top: 16px; }
+.project h3 { margin: 22px 0 4px; font-size: 16px; font-weight: 600; }
+.project .caution { margin-top: 22px; padding-left: 14px; border-left: 3px solid var(--solar); }
+.project .caution h3 { margin-top: 0; }
+.project ul { list-style: none; }
+.project li { padding: 8px 0; border-top: 1px solid var(--line); }
+.project li a { overflow-wrap: anywhere; }
+.project small { display: block; font-size: 14px; color: var(--ink-3); }
+
+/* On a phone the panel is a sheet, so the chosen dot stays in view above it. */
+@media (max-width: 800px) { #project-panel { top: 42dvh; border-left: 0; border-top: 1px solid var(--line); } }

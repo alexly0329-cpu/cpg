@@ -31,16 +31,16 @@ header { position: fixed; top: 0; left: 3.5%; right: 3.5%; height: 78px; display
 .wordmark { font-weight: 500; font-size: 19px; letter-spacing: .22em; }
 .actions { display: flex; border: 1px solid var(--line); background: var(--paper); }
 .actions button, .actions a { display: flex; align-items: center; min-height: 44px; padding: 0 18px; border: 0; background: none; text-decoration: none; }
-.actions button + button, .actions a + button { border-left: 1px solid var(--line); }
+.actions button + button, .actions a + button, .actions a + a { border-left: 1px solid var(--line); }
 
 .read { position: fixed; left: 3.5%; bottom: 118px; width: 400px; pointer-events: none; }
 h1 { font: 400 15px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
-#big { margin: 6px 0 4px; font-size: clamp(64px, 9vw, 136px); line-height: .95; letter-spacing: -.06em; white-space: nowrap; }
-#big span { margin-left: .2em; font-size: .4em; letter-spacing: 0; }
-#line { font-size: 22px; line-height: 1.35; letter-spacing: -.01em; }
-#five { margin-top: 26px; list-style: none; pointer-events: auto; }
-#five button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; }
-#five button:hover span:first-child, td button:hover { text-decoration: underline; }
+.big { margin: 6px 0 4px; font-size: clamp(64px, 9vw, 136px); line-height: .95; letter-spacing: -.06em; white-space: nowrap; }
+.big span { margin-left: .2em; font-size: .4em; letter-spacing: 0; }
+.summary { font-size: 22px; line-height: 1.35; letter-spacing: -.01em; }
+.five { margin-top: 26px; list-style: none; pointer-events: auto; }
+.five button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; }
+.five button:hover span:first-child, td button:hover { text-decoration: underline; }
 .mw { font: 400 14px/1.5 var(--mono); white-space: nowrap; }
 .key { flex: none; display: inline-block; width: 11px; height: 11px; border-radius: 50%; box-shadow: 0 0 0 1px var(--ink-3); }
 
@@ -51,7 +51,7 @@ h1 { font: 400 15px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppe
 .pick [aria-pressed="true"] { background: var(--acid); color: var(--on-acid); }
 .source { position: fixed; left: 3.5%; bottom: 10px; font-size: 13px; color: var(--ink-3); }
 
-#panel { position: fixed; z-index: 3; top: 0; right: 0; bottom: 0; width: min(440px, 100%); padding: 0 24px 24px; overflow-y: auto; background: var(--paper); border-left: 1px solid var(--line); box-shadow: 0 20px 40px #0003; }
+.panel { position: fixed; z-index: 3; top: 0; right: 0; bottom: 0; width: min(440px, 100%); padding: 0 24px 24px; overflow-y: auto; background: var(--paper); border-left: 1px solid var(--line); box-shadow: 0 20px 40px #0003; }
 .panel-head { position: sticky; z-index: 1; top: 0; display: flex; justify-content: space-between; align-items: center; height: 78px; background: var(--paper); border-bottom: 1px solid var(--line); }
 h2 { font-size: 25px; font-weight: 400; letter-spacing: -.03em; }
 .panel-head button { min-height: 44px; padding: 0 18px; border: 1px solid var(--line); background: none; }
@@ -82,22 +82,24 @@ td small { display: block; font-size: 14px; color: var(--ink-3); }
 .maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: var(--paper); }
 
 /* Keep the map credits visible beside the open list. */
-@media (min-width: 1100px) { body:has(#panel:not([hidden])) .maplibregl-ctrl-bottom-right { right: 450px; bottom: 100px; } }
+@media (min-width: 1100px) { body:has(.panel:not([hidden])) .maplibregl-ctrl-bottom-right { right: 450px; bottom: 100px; } }
 /* Short laptop screens: drop the top-five list before it reaches the header. */
-@media (max-height: 740px) { #five { display: none; } }
+@media (max-height: 740px) { .five { display: none; } }
 @media (max-width: 800px) {
   header { height: 60px; background: var(--paper); left: 0; right: 0; padding: 0 5%; }
   .wordmark { font-size: 16px; }
   .actions button, .actions a { padding: 0 9px; font-size: 15px; }
   #map { top: 60px; bottom: 280px; }
-  .scrim, #five { display: none; }
+  .scrim, .five { display: none; }
   .read { left: 5%; right: 5%; bottom: 124px; width: auto; }
   h1 { font-size: 14px; letter-spacing: 0; }
-  #line { font-size: 17px; }
+  .summary { font-size: 17px; }
   .pick { left: 0; right: 0; bottom: 54px; max-width: none; border-width: 1px 0; }
   .source { left: 5%; right: 5%; bottom: 8px; line-height: 1.35; }
   .maplibregl-ctrl-bottom-right { right: 0; bottom: 0; }
   .panel-head { height: 60px; }
   th { top: 60px; }
-  #panel { padding: 0 5% 24px; }
+  .panel { padding: 0 5% 24px; }
 }
+/* Narrow phones: four menu items have to fit beside the wordmark. */
+@media (max-width: 420px) { .wordmark { font-size: 15px; letter-spacing: .12em; } .actions { margin-left: 10px; } .actions button, .actions a { justify-content: center; padding: 0 7px; font-size: 14px; line-height: 1.2; text-align: center; } }

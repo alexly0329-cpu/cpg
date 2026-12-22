@@ -13,14 +13,15 @@ let popup;
 
 // The part of the map that no text or panel covers.
 function clearArea() {
-  if (innerWidth <= 800) return { top: 20, right: 20, bottom: 40, left: 20 };
-  const right = !$("panel").hidden && innerWidth >= 1100 ? 470 : 60;
-  return { top: 100, right, bottom: 110, left: Math.min(460, innerWidth * 0.32) };
+  const panelOpen = !$("panel").hidden || !$("project-panel").hidden;
+  if (innerWidth <= 800) return { top: 20, right: 20, bottom: $("project-panel").hidden ? 40 : Math.max(40, innerHeight * 0.58 - 260), left: 20 };
+  const right = panelOpen && innerWidth >= 1100 ? 470 : 60;
+  return { top: 100, right, bottom: 110, left: isStalled() ? 520 : Math.min(460, innerWidth * 0.32) };
 }
 
 // 1. One circle per plant: area follows MW, color follows fuel.
 async function drawMap() {
-  map = new maplibregl.Map({ container: "map", style: await mapStyle(), bounds: CONNECTICUT, fitBoundsOptions: { padding: clearArea() } });
+  map = new maplibregl.Map({ container: "map", style: await mapStyle(), bounds: viewBounds(), fitBoundsOptions: { padding: clearArea() } });
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
   map.getCanvasContainer().append(make("div", { className: "scrim" })); // fades the map behind the text, not the popups
   popup = new maplibregl.Popup({ maxWidth: "300px" });
@@ -49,6 +50,7 @@ async function drawMap() {
   map.on("click", "plants", (e) => showPlant(plants.find((p) => p.plant_id === e.features[0].properties.plant_id)));
   map.on("mouseenter", "plants", () => { map.getCanvas().style.cursor = "pointer"; });
   map.on("mouseleave", "plants", () => { map.getCanvas().style.cursor = ""; });
+  addStalledLayer();
 }
 
 function showPlant(p) {
@@ -126,10 +128,11 @@ function toggleList(open) {
 }
 $("open-list").addEventListener("click", () => toggleList(true));
 $("close-list").addEventListener("click", () => toggleList(false));
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") toggleList(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { toggleList(false); closeProjects(); } });
 
 // 4. Start: get the plants from our own server, fill the page, then draw the map.
 async function start() {
+  startStalled();
   // Browsers keep this answer for a day. Raise v when plants.js changes what it sends.
   const response = await fetch("/api/plants?v=3");
   if (!response.ok) throw new Error(`/api/plants answered ${response.status}`);

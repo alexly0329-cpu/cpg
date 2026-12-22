@@ -10,30 +10,33 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="stalled.css">
 </head>
 <body>
-  <main id="map" aria-label="Map of Connecticut power plants"></main>
+  <main id="map" aria-label="Map of power projects"></main>
 
   <header>
     <span class="wordmark">GRID</span>
     <div class="actions">
       <a href="sites.html">Sites</a>
-      <button type="button" id="open-list" aria-expanded="false" aria-controls="panel">All plants</button>
+      <a href="#stalled" id="switch">Stalled</a>
+      <button type="button" id="open-list" aria-expanded="false" aria-controls="panel" data-view="plants">All plants</button>
+      <button type="button" id="open-projects" aria-expanded="false" aria-controls="project-panel" data-view="stalled" hidden>All projects</button>
       <button type="button" id="theme"></button>
     </div>
   </header>
 
-  <section class="read">
+  <section class="read" data-view="plants">
     <h1>Connecticut power plants / October 2026</h1>
-    <p id="big"></p>
-    <p id="line" role="status">Loading plants…</p>
-    <ul id="five"></ul>
+    <p class="big" id="big"></p>
+    <p class="summary" id="line" role="status">Loading plants…</p>
+    <ul class="five" id="five"></ul>
   </section>
 
-  <div class="pick" id="pick" role="group" aria-label="Fuel"></div>
-  <p class="source">Source: <a href="https://www.eia.gov/electricity/data/eia860m/">EIA-860M</a>. Nameplate capacity, in service only. <span id="mapped"></span></p>
+  <div class="pick" id="pick" role="group" aria-label="Fuel" data-view="plants"></div>
+  <p class="source" data-view="plants">Source: <a href="https://www.eia.gov/electricity/data/eia860m/">EIA-860M</a>. Nameplate capacity, in service only. <span id="mapped"></span></p>
 
-  <aside id="panel" aria-labelledby="panel-title" hidden>
+  <aside class="panel" id="panel" aria-labelledby="panel-title" hidden>
     <div class="panel-head">
       <h2 id="panel-title">All plants</h2>
       <button type="button" id="close-list">Close</button>
@@ -45,8 +48,26 @@
     </table>
   </aside>
 
+  <section class="read" data-view="stalled" hidden>
+    <h1>Approved, not yet built / December 2026</h1>
+    <p class="big" id="stalled-big"></p>
+    <p class="summary" id="stalled-line" role="status"></p>
+    <ul class="five" id="stalled-five"></ul>
+  </section>
+  <div class="pick" id="groups" role="group" aria-label="Status" data-view="stalled" hidden></div>
+  <p class="source" data-view="stalled" hidden>Our reading of public records, <span id="checked"></span>. Listed does not mean for sale or in trouble.</p>
+  <aside class="panel" id="project-panel" aria-labelledby="project-title" hidden>
+    <div class="panel-head">
+      <h2 id="project-title"></h2>
+      <button type="button" id="close-projects">Close</button>
+    </div>
+    <div id="project-body"></div>
+  </aside>
+
   <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js" integrity="sha384-5+cfbwT0iiub6VsQAdn6yz16nr6sDiQoHx6tm4O8OVYXHYOxcffFmCJBL0dgdvGp" crossorigin="anonymous"></script>
   <script src="common.js"></script>
+  <script src="stalled-data.js"></script>
+  <script src="stalled.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

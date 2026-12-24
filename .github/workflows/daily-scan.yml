@@ -1,0 +1,41 @@
+name: Daily project scan
+
+on:
+  schedule:
+    - cron: "17 11 * * *" # 6:17 am in New York in winter, 7:17 am in summer
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: daily-scan
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: scan
+        run: python3 scan/scan.py
+        continue-on-error: true
+      - name: Open an issue with what was found
+        if: hashFiles('report.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tail -n +3 report.md > body.md
+          gh issue create --title "$(head -n 1 report.md)" --body-file body.md --assignee "$GITHUB_REPOSITORY_OWNER"
+      - name: Remember what was seen
+        run: |
+          git add scan/state.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the daily scan records"
+          git pull --rebase
+          git push
+      - name: Report a source that could not be read
+        if: steps.scan.outcome == 'failure'
+        run: exit 1

@@ -1,5 +1,15 @@
 {
-"news": {},
+"news": {
+"https://www.energy-storage.news/texas-regulator-clears-cost-recovery-for-six-xcel-bess-project-ppas-across-three-states/": "2026-12-22",
+"https://www.energy-storage.news/massachusetts-city-council-approves-us280-million-agreement-for-2800mwh-jupiter-power-bess/": "2026-12-21",
+"https://www.energy-storage.news/new-jersey-approves-810mw-of-bess-through-state-energy-storage-programme/": "2026-12-21",
+"https://pv-magazine-usa.com/2026/12/23/texas-floating-solar-project-would-be-largest-in-the-u-s-by-an-order-of-magnitude/": "2026-12-23",
+"https://pv-magazine-usa.com/2026/12/23/bluewave-closes-financing-for-12-solar-and-storage-projects-across-massachusetts-and-new-york/": "2026-12-23",
+"https://pv-magazine-usa.com/2026/12/22/silfab-solar-seeks-sale-under-creditor-protection/": "2026-12-22",
+"https://pv-magazine-usa.com/2026/12/22/indianas-mammoth-1-3-gw-solar-project-now-fully-operational/": "2026-12-22",
+"https://www.utilitydive.com/news/lightshift-dominion-virginia-ink-15-year-contract-for-29-mw-battery-system/886588/": "2026-12-22",
+"https://www.utilitydive.com/news/texas-approves-amazon-vistra-nuclear-co-location-deal/886468/": "2026-12-22"
+},
 "eia": {
 "file": "/electricity/data/eia860m/xls/november_generator2026.xlsx",
 "planned": {

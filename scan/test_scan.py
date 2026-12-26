@@ -1,4 +1,5 @@
 """Run with: python3 scan/test_scan.py"""
+import datetime as dt
 import scan
 
 
@@ -27,4 +28,29 @@ assert scan.sort_news("Texas school board approves budget", "") is None
 
 assert scan.clean("<b>@someone</b> [x](y)\n#1") == "@\u200bsomeone \\[x\\](y) \\#1"
 assert scan.link("a", "https://x.com/a) b") == "[a](https://x.com/a%29%20b)"
+assert scan.size("Massachusetts council approves agreement for 2,800MWh Jupiter BESS") is None
+assert scan.size("Indiana’s Mammoth 1.3 GW solar project") == 1300
+assert scan.size("Lightshift ink contract for 29-MW battery system") == 29
+assert scan.size("New Jersey approves 810MW of BESS") == 810
+assert scan.state_of("BlueWave closes financing across Massachusetts and New York") == "Massachusetts"
+assert scan.state_of("Texas floating solar project") == "Texas"
+assert scan.fuel_of("six Xcel BESS project PPAs") == "battery"
+assert scan.fuel_of("Batteries and Solar Photovoltaic") == "mixed"
+assert scan.fuel_of("Texas approves Amazon-Vistra nuclear deal") == "nuclear"
+
+# Each change on the federal list is one lead, with its place split out.
+found = scan.compare_eia({"planned": {}, "cancelled": []}, {"planned": {"7": plant(at=[-81.5, 41.6])}, "cancelled": []})
+item = found["New on the federal list"][0]
+assert (item["id"], item["state"], item["county"], item["at"], item["fuel"]) == ("eia-7-federal-new", "OH", "Lake", [-81.5, 41.6], "solar")
+
+# leads.json: new leads are added with no verdict, old verdicts stay, and leads older than 90 days go.
+now = dt.datetime(2026, 12, 27, tzinfo=dt.timezone.utc)
+old = [{"id": "a", "found": "2026-12-24", "kind": "moving", "verdict": {"call": "map"}},
+       {"id": "b", "found": "2026-09-01", "kind": "moving", "verdict": None}]
+news = {"News: new or moving": [scan.lead("moving", "line", id="a", link="https://x.com/a", title="Again"),
+                                scan.lead("trouble", "line", id="c", link="https://x.com/c", title="New", mw=None)]}
+leads = scan.update_leads(old, news, now, check=lambda url: True)
+assert [x["id"] for x in leads] == ["c", "a"]
+assert leads[1]["verdict"] == {"call": "map"} and "title" not in leads[1]
+assert leads[0] == {"kind": "trouble", "id": "c", "link": "https://x.com/c", "title": "New", "found": "2026-12-27", "opens": True, "verdict": None}
 print("ok")

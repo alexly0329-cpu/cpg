@@ -1,6 +1,6 @@
 // Possible stalled projects, researched by hand on 22 December 2026. Rendered by stalled.js.
 // group: "stuck" or "moving" is our reading of public records, not an official status.
-// at is [longitude, latitude] from EIA-860M, read through a third-party map.
+// at is [longitude, latitude] from EIA-860M, read through a third-party map. Trimount (added 26 December 2026) is placed from its street address.
 // from and to are decimal years for the date bar; from is null when no earlier date was found.
 // Each source is [label, link, read]. read is false when only a search result was seen, not the page itself.
 const STALLED_CHECKED = "22 December 2026";
@@ -127,6 +127,18 @@ const STALLED = [
       ["Power Technology profile, Oct 2024", "https://www.power-technology.com/data-insights/power-plant-profile-notch-peak-solar-pv-park-us/", true],
       ["Global Energy Monitor page (owner)", "https://www.gem.wiki/Notch_Peak_Solar", false],
       ["Federal generator list (EIA-860M), Dec 2026, read through a third-party map", "https://www.eia.gov/electricity/data/eia860m/", true],
+    ],
+  },
+  {
+    id: "trimount", at: [-71.0623, 42.3975], name: "Trimount Energy Storage", state: "MA", county: "Middlesex County", mw: 700, fuel: "battery", group: "moving", reason: "Date pushed",
+    from: 2027.0, to: 2029.0, first: "2027", current: "2029",
+    why: "In 2024 Jupiter Power said this 700 MW, 2,800 MWh battery would open in 2027. It now expects to start building in 2027 and open in 2029. The state siting board gave final approval in February 2026, and Everett’s city council approved a 20-year tax deal in December 2026.",
+    owner: "Trimount ESS LLC, developed by Jupiter Power of Austin, Texas.",
+    caution: "The site is a former ExxonMobil oil terminal that is still being cleaned up. The project is not on the federal generator list yet, so its dot is placed from its street address, 52 Beacham Street.",
+    sources: [
+      ["Energy-Storage.news, 21 Dec 2026", "https://www.energy-storage.news/massachusetts-city-council-approves-us280-million-agreement-for-2800mwh-jupiter-power-bess/", true],
+      ["Massachusetts siting board project page", "https://www.mass.gov/info-details/everett-battery-project", true],
+      ["Energy-Storage.news, 18 Jun 2024 (2027 date)", "https://www.energy-storage.news/jupiter-power-unveils-plan-for-700mw-bess-at-former-exxonmobil-oil-depot-in-massachusetts/", true],
     ],
   },
 ];

@@ -1,7 +1,7 @@
 // The stalled projects view of the home page: the same map, zoomed out to the country. The projects are in stalled-data.js.
 // app.js owns the map and calls startStalled() and addStalledLayer().
 
-const PROJECT_BOUNDS = [[-123, 35], [-71, 48.5]];
+const PROJECT_BOUNDS = [[-123, 35], [-70.5, 48.5]];
 const FROM_YEAR = 2023;
 const TO_YEAR = 2031;
 const GROUPS = { stuck: "Looks stuck", moving: "Moving again" };

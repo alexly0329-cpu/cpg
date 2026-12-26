@@ -2,7 +2,8 @@ name: Daily project scan
 
 on:
   schedule:
-    - cron: "17 11 * * *" # 6:17 am in New York in winter, 7:17 am in summer
+    # 12:17 am in New York in winter, 1:17 am in summer. GitHub has started it about 6 hours late.
+    - cron: "17 5 * * *"
   workflow_dispatch:
 
 permissions:

@@ -1,10 +1,10 @@
 // The stalled projects view of the home page: the same map, zoomed out to the country. The projects are in stalled-data.js.
 // app.js owns the map and calls startStalled() and addStalledLayer().
 
-const PROJECT_BOUNDS = [[-123, 35], [-70.5, 48.5]];
+const PROJECT_BOUNDS = [[-123, 29], [-70.5, 48.5]];
 const FROM_YEAR = 2023;
 const TO_YEAR = 2031;
-const GROUPS = { stuck: "Looks stuck", moving: "Moving again" };
+const GROUPS = { stuck: "Looks stuck", moving: "Moving again", lead: "New scan lead" };
 
 let group = "";
 let openedFrom; // gets the focus back when the panel closes
@@ -16,6 +16,7 @@ const dot = (p) => make("i", { className: `dot ${p.group}` });
 
 // How far the opening date moved.
 function dateBar(p) {
+  if (!p.to) return [make("span", { className: "dates" }, make("span", { textContent: `Opening date: ${p.current}` }))];
   const share = (years) => `${(years / (TO_YEAR - FROM_YEAR)) * 100}%`;
   const piece = (className, year, width) => {
     const i = make("i", { className });
@@ -29,7 +30,7 @@ function dateBar(p) {
   ];
 }
 const summary = (p) => [
-  make("span", { className: "about", textContent: `${format(p.mw)} MW ${p.fuel}, ${p.county}, ${p.state}` }),
+  make("span", { className: "about", textContent: `${p.mw ? `${format(p.mw)} MW ` : ""}${p.fuel}, ${p.county}, ${p.state}` }),
   make("span", { className: "status" }, dot(p), `${GROUPS[p.group]}. ${p.reason}`),
 ];
 
@@ -78,9 +79,12 @@ const markDot = (id) => { if (map?.getLayer("stalled")) map.setPaintProperty("st
 function setGroup(id) {
   group = id;
   const list = shownProjects();
-  $("stalled-big").replaceChildren(format(totalMw(list)), make("span", { textContent: "MW" }));
-  $("stalled-line").textContent = `${list.length} possible stalled projects. ${{ "": "Choose a dot to see why.", stuck: "No clear sign of progress.", moving: "They missed an earlier plan, and work has picked up." }[id]}`;
-  $("stalled-five").replaceChildren(...list.toSorted((a, b) => b.mw - a.mw).slice(0, 5).map((p) => make("li", {},
+  const ranked = id ? list : list.filter((p) => p.group !== "lead"); // the headline counts possible stalled projects only, unless leads are chosen
+  $("stalled-big").replaceChildren(format(totalMw(ranked)), make("span", { textContent: "MW" }));
+  const leads = list.filter((p) => p.group === "lead").length;
+  const count = id === "lead" ? `${leads} new scan leads.` : id ? `${list.length} possible stalled projects.` : `${list.length - leads} possible stalled projects and ${leads} new scan leads.`;
+  $("stalled-line").textContent = `${count} ${{ "": "Choose a dot to see why.", stuck: "No clear sign of progress.", moving: "They missed an earlier plan, and work has picked up.", lead: "Found by the daily scan and checked once. Some are built or are not power projects." }[id]}`;
+  $("stalled-five").replaceChildren(...ranked.toSorted((a, b) => b.mw - a.mw).slice(0, 5).map((p) => make("li", {},
     make("button", { type: "button", onclick: () => showProject(p) }, make("span", { textContent: p.name }), make("span", { className: "mw", textContent: `${format(p.mw)} MW` })))));
   for (const button of $("groups").children) button.setAttribute("aria-pressed", button.value === id);
   if (map?.getLayer("stalled")) map.setFilter("stalled", id ? ["==", ["get", "group"], id] : null);
@@ -95,7 +99,7 @@ function addStalledLayer() {
     layout: { "circle-sort-key": ["-", ["get", "mw"]] },
     paint: {
       "circle-radius": ["max", 7, ["*", 0.9, ["sqrt", ["get", "mw"]]]],
-      "circle-color": ["match", ["get", "group"], "stuck", css("--nuclear"), css("--gas")],
+      "circle-color": ["match", ["get", "group"], "stuck", css("--nuclear"), "lead", css("--solar"), css("--gas")],
       "circle-opacity": 0.92, "circle-stroke-color": css("--ink"), "circle-stroke-width": 1,
     },
   });

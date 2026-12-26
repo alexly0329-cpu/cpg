@@ -1,5 +1,5 @@
 // Possible stalled projects, researched by hand on 22 December 2026. Rendered by stalled.js.
-// group: "stuck" or "moving" is our reading of public records, not an official status.
+// group: "stuck" or "moving" is our reading of public records, not an official status. "lead" is a daily scan find, checked once.
 // at is [longitude, latitude] from EIA-860M, read through a third-party map. Trimount (added 26 December 2026) is placed from its street address.
 // from and to are decimal years for the date bar; from is null when no earlier date was found.
 // Each source is [label, link, read]. read is false when only a search result was seen, not the page itself.
@@ -139,6 +139,92 @@ const STALLED = [
       ["Energy-Storage.news, 21 Dec 2026", "https://www.energy-storage.news/massachusetts-city-council-approves-us280-million-agreement-for-2800mwh-jupiter-power-bess/", true],
       ["Massachusetts siting board project page", "https://www.mass.gov/info-details/everett-battery-project", true],
       ["Energy-Storage.news, 18 Jun 2024 (2027 date)", "https://www.energy-storage.news/jupiter-power-unveils-plan-for-700mw-bess-at-former-exxonmobil-oil-depot-in-massachusetts/", true],
+    ],
+  },
+  // New scan leads: found by the daily scan on 24 December 2026 (issue #1), checked once on 26 December 2026.
+  // Their dots are placed by city or county, not from the federal list, so they are approximate.
+  {
+    id: "xcel-bess", at: [-100.82, 36.28], name: "Six Xcel battery contracts", state: "TX", county: "Ochiltree County and 5 other sites", mw: 570, fuel: "battery", group: "lead", reason: "Costs approved",
+    from: null, to: 2027.87, first: "Not found", current: "Nov 2027",
+    why: "Texas regulators let Xcel’s Southwestern Public Service recover the cost of six 15-year battery contracts with NextEra, 570 MW in all: Palo Duro, Lorenzo and Wildcat Ranch in Texas, Mammoth Plains in Oklahoma, and Chaves and Roswell in New Mexico.",
+    owner: "NextEra Energy, as developer and owner. Southwestern Public Service, an Xcel Energy company, buys the storage.",
+    caution: "The dot marks Palo Duro, one of the two largest. The article gives May 2027 for Lorenzo and Wildcat Ranch, while the federal list says November 2027 for all four Texas and Oklahoma sites.",
+    sources: [
+      ["Energy-Storage.news, 22 Dec 2026", "https://www.energy-storage.news/texas-regulator-clears-cost-recovery-for-six-xcel-bess-project-ppas-across-three-states/", true],
+    ],
+  },
+  {
+    id: "nj-gsesp", at: [-75.03, 39.49], name: "New Jersey storage awards, round two", state: "NJ", county: "Cumberland County and 3 other counties", mw: 810, fuel: "battery", group: "lead", reason: "Contracts awarded",
+    from: null, to: null, first: "Not given", current: "Not given",
+    why: "New Jersey’s utility board awarded five battery projects, 810 MW in all, in round two of its Garden State Energy Storage Program: Zenobe Vineland (325 MW), Lighthouse Kearny (225 MW), Woodbine Reserve (100 MW) and two Swinging Bridge projects in Hamilton (80 MW each).",
+    owner: "Several developers. The article could confirm only Baywell Energy for the two Swinging Bridge projects.",
+    caution: "The dot marks Vineland, the largest. No opening dates were given.",
+    sources: [
+      ["Energy-Storage.news, 21 Dec 2026", "https://www.energy-storage.news/new-jersey-approves-810mw-of-bess-through-state-energy-storage-programme/", true],
+    ],
+  },
+  {
+    id: "hampton-bess", at: [-76.35, 37.03], name: "Hampton VA BESS 1", state: "VA", county: "City of Hampton", mw: 29.1, fuel: "battery", group: "lead", reason: "Contract signed",
+    from: null, to: 2028.0, first: "Not found", current: "2028",
+    why: "Dominion Energy Virginia signed a 15-year contract to buy this standalone battery’s capacity. Its grid connection is approved.",
+    owner: "Lightshift Energy.",
+    caution: "It is small and on schedule. The dot marks the city, not the site.",
+    sources: [
+      ["Utility Dive, 22 Dec 2026", "https://www.utilitydive.com/news/lightshift-dominion-virginia-ink-15-year-contract-for-29-mw-battery-system/886588/", true],
+    ],
+  },
+  {
+    id: "comanche-amazon", at: [-97.785, 32.298], name: "Comanche Peak and Amazon", state: "TX", county: "Somervell County", mw: 1200, fuel: "nuclear", group: "lead", reason: "Data center deal",
+    from: null, to: 2031.0, first: "100 MW, end 2027", current: "1.2 GW, end 2031",
+    why: "Texas regulators approved a deal for Vistra’s 2.4 GW Comanche Peak nuclear plant to supply up to 1.2 GW to Amazon data centers next to it, with six conditions. The dates are for the data centers, which ramp up from 100 MW at the end of 2027.",
+    owner: "A Vistra Energy subsidiary owns the plant.",
+    caution: "The plant is already running, so this is a new customer, not a new power plant. Local residents filed comments against the deal.",
+    sources: [
+      ["Utility Dive, 22 Dec 2026", "https://www.utilitydive.com/news/texas-approves-amazon-vistra-nuclear-co-location-deal/886468/", true],
+    ],
+  },
+  {
+    id: "mammoth", at: [-86.75, 41.12], name: "Mammoth Solar", state: "IN", county: "Starke and Pulaski Counties", mw: 1300, fuel: "solar", group: "lead", reason: "Now running",
+    from: null, to: 2026.9, first: "Not found", current: "Running, Q4 2026",
+    why: "All four phases of this 1.3 GW solar complex are now running. The last phase finished in the fourth quarter of 2026.",
+    owner: "Doral Renewables.",
+    caution: "It is built, so it does not belong among approved, unbuilt projects. The dot marks the area, not an exact site.",
+    sources: [
+      ["pv magazine USA, 22 Dec 2026", "https://pv-magazine-usa.com/2026/12/22/indianas-mammoth-1-3-gw-solar-project-now-fully-operational/", false],
+      ["Power Technology", "https://www.power-technology.com/news/doral-renewables-completes-mammoth-solar/", true],
+    ],
+  },
+  {
+    id: "silfab", at: [-80.945, 35.007], name: "Silfab Solar", state: "SC", county: "York County", mw: 0, fuel: "solar factory", group: "lead", reason: "Maker for sale",
+    from: null, to: null, first: "Not given", current: "Not given",
+    why: "Silfab, a Canadian solar panel maker, filed for creditor protection in Canada and the United States and is looking for a buyer. It runs a module plant in Washington and a solar cell plant in Fort Mill, South Carolina.",
+    owner: "Silfab Solar.",
+    caution: "This is a factory, not a power project. The Fort Mill plant paused after chemical spills in March 2026 and faces a zoning ruling and local protests. The dot marks Fort Mill.",
+    sources: [
+      ["pv magazine USA, 22 Dec 2026", "https://pv-magazine-usa.com/2026/12/22/silfab-solar-seeks-sale-under-creditor-protection/", false],
+      ["PV Tech", "https://www.pv-tech.org/silfab-seeks-buyer-begins-restructuring-proceedings-us-canada/", true],
+    ],
+  },
+  {
+    id: "sabine-floating", at: [-93.92, 29.85], name: "Pleasure Island floating solar", state: "TX", county: "Port Arthur, Sabine Lake", mw: 391, fuel: "solar", group: "lead", reason: "Proposal only",
+    from: null, to: null, first: "Not given", current: "Not given",
+    why: "A proposed data center campus on Pleasure Island would include 391 MW of floating solar on Sabine Lake, far larger than any floating solar in the United States, plus 225 MW of wind and batteries.",
+    owner: "Diligence Offshore Services of Houston, with AccuSolar.",
+    caution: "It is a proposal with no approvals found. We could not open the pv magazine USA story, so the details come from another outlet’s summary of it.",
+    sources: [
+      ["pv magazine USA, 23 Dec 2026", "https://pv-magazine-usa.com/2026/12/23/texas-floating-solar-project-would-be-largest-in-the-u-s-by-an-order-of-magnitude/", false],
+      ["SMM summary, 24 Dec 2026", "https://news.metal.com/newscontent/3O525OGTIDBBXMNC7CRSA2CC6E3WPD2SD4QHUKI-smm-pv-flash-texas-proposes-391-mw-floating-solar-project-far-exceeding-existing-us-installations", true],
+    ],
+  },
+  {
+    id: "bluewave", at: [-71.8, 42.25], name: "BlueWave community solar portfolio", state: "MA", county: "Massachusetts and New York", mw: 54, fuel: "solar", group: "lead", reason: "Financing closed",
+    from: null, to: null, first: "Not given", current: "Not given",
+    why: "BlueWave closed $149 million of financing with KeyBank and a tax credit buyer for 12 community solar projects, 54 MW with 27 MWh of batteries: 5 farm-sharing projects in Massachusetts and 7 in New York.",
+    owner: "BlueWave, owned by Axium Infrastructure.",
+    caution: "The project names and sites were not published, so the dot marks Massachusetts, not a site.",
+    sources: [
+      ["pv magazine USA, 23 Dec 2026", "https://pv-magazine-usa.com/2026/12/23/bluewave-closes-financing-for-12-solar-and-storage-projects-across-massachusetts-and-new-york/", false],
+      ["Mercom", "https://mercomindia.com/bluewave-secures-149-million-financing-for-community-solar-portfolio", true],
     ],
   },
 ];

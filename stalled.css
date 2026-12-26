@@ -1,6 +1,7 @@
 /* The stalled projects view of the home page. Loaded after style.css. */
 .dot { flex: none; display: inline-block; width: 11px; height: 11px; margin-right: 8px; border-radius: 50%; background: var(--gas); box-shadow: 0 0 0 1px var(--ink-3); }
 .dot.stuck { background: var(--nuclear); }
+.dot.lead { background: var(--solar); }
 #groups .dot { margin-right: 0; }
 
 /* This view uses the whole country, so the fade behind the text stops sooner. */

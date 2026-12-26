@@ -28,9 +28,9 @@ jobs:
         run: |
           tail -n +3 report.md > body.md
           gh issue create --title "$(head -n 1 report.md)" --body-file body.md --assignee "$GITHUB_REPOSITORY_OWNER"
-      - name: Remember what was seen
+      - name: Remember what was seen and update the Leads page
         run: |
-          git add scan/state.json
+          git add scan/state.json leads.json
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -1,0 +1,175 @@
+{
+ "updated": "2026-12-26",
+ "failed": [],
+ "leads": [
+  {
+   "kind": "moving",
+   "id": "https://pv-magazine-usa.com/2026/12/22/indianas-mammoth-1-3-gw-solar-project-now-fully-operational/",
+   "title": "Indiana\u2019s Mammoth 1.3 GW solar project now fully operational",
+   "source": "pv magazine USA",
+   "link": "https://pv-magazine-usa.com/2026/12/22/indianas-mammoth-1-3-gw-solar-project-now-fully-operational/",
+   "published": "2026-12-22",
+   "state": "Indiana",
+   "mw": 1300.0,
+   "fuel": "solar",
+   "found": "2026-12-24",
+   "opens": null,
+   "verdict": {
+    "call": "lead",
+    "note": "All four phases are now running, so it is not stalled.",
+    "date": "2026-12-26",
+    "map": "mammoth"
+   }
+  },
+  {
+   "kind": "moving",
+   "id": "https://www.energy-storage.news/new-jersey-approves-810mw-of-bess-through-state-energy-storage-programme/",
+   "title": "New Jersey approves 810MW of BESS through state energy storage programme",
+   "source": "Energy-Storage.news",
+   "link": "https://www.energy-storage.news/new-jersey-approves-810mw-of-bess-through-state-energy-storage-programme/",
+   "published": "2026-12-21",
+   "state": "New Jersey",
+   "mw": 810.0,
+   "fuel": "battery",
+   "found": "2026-12-24",
+   "opens": null,
+   "verdict": {
+    "call": "lead",
+    "note": "Five battery projects awarded in round two, with no opening dates yet.",
+    "date": "2026-12-26",
+    "map": "nj-gsesp"
+   }
+  },
+  {
+   "kind": "moving",
+   "id": "https://www.utilitydive.com/news/lightshift-dominion-virginia-ink-15-year-contract-for-29-mw-battery-system/886588/",
+   "title": "Lightshift, Dominion Virginia ink 15-year contract for 29-MW battery system",
+   "source": "Utility Dive",
+   "link": "https://www.utilitydive.com/news/lightshift-dominion-virginia-ink-15-year-contract-for-29-mw-battery-system/886588/",
+   "published": "2026-12-22",
+   "state": "Virginia",
+   "mw": 29.0,
+   "fuel": "battery",
+   "found": "2026-12-24",
+   "opens": null,
+   "verdict": {
+    "call": "lead",
+    "note": "A 29 MW battery with a 15-year contract, on track for 2028.",
+    "date": "2026-12-26",
+    "map": "hampton-bess"
+   }
+  },
+  {
+   "kind": "trouble",
+   "id": "https://pv-magazine-usa.com/2026/12/22/silfab-solar-seeks-sale-under-creditor-protection/",
+   "title": "Silfab Solar seeks sale under creditor protection",
+   "source": "pv magazine USA",
+   "link": "https://pv-magazine-usa.com/2026/12/22/silfab-solar-seeks-sale-under-creditor-protection/",
+   "published": "2026-12-22",
+   "fuel": "solar",
+   "found": "2026-12-24",
+   "opens": null,
+   "verdict": {
+    "call": "lead",
+    "note": "Silfab makes solar panels and is looking for a buyer. On the map at its South Carolina cell plant.",
+    "date": "2026-12-26",
+    "map": "silfab"
+   }
+  },
+  {
+   "kind": "moving",
+   "id": "https://www.energy-storage.news/texas-regulator-clears-cost-recovery-for-six-xcel-bess-project-ppas-across-three-states/",
+   "title": "Texas regulator clears cost recovery for six Xcel BESS project PPAs across three states",
+   "source": "Energy-Storage.news",
+   "link": "https://www.energy-storage.news/texas-regulator-clears-cost-recovery-for-six-xcel-bess-project-ppas-across-three-states/",
+   "published": "2026-12-22",
+   "state": "Texas",
+   "fuel": "battery",
+   "found": "2026-12-24",
+   "opens": null,
+   "verdict": {
+    "call": "lead",
+    "note": "Six NextEra batteries, 570 MW, with costs approved and due in 2027, so on schedule for now.",
+    "date": "2026-12-26",
+    "map": "xcel-bess"
+   },
+   "mw": 570
+  },
+  {
+   "kind": "moving",
+   "id": "https://www.energy-storage.news/massachusetts-city-council-approves-us280-million-agreement-for-2800mwh-jupiter-power-bess/",
+   "title": "Massachusetts city council approves US$280 million agreement for 2,800MWh Jupiter Power BESS",
+   "source": "Energy-Storage.news",
+   "link": "https://www.energy-storage.news/massachusetts-city-council-approves-us280-million-agreement-for-2800mwh-jupiter-power-bess/",
+   "published": "2026-12-21",
+   "state": "Massachusetts",
+   "fuel": "battery",
+   "found": "2026-12-24",
+   "opens": null,
+   "verdict": {
+    "call": "stalled",
+    "note": "Jupiter Power's 700 MW battery in Everett now opens in 2029, not 2027.",
+    "date": "2026-12-26",
+    "map": "trimount"
+   },
+   "mw": 700
+  },
+  {
+   "kind": "moving",
+   "id": "https://pv-magazine-usa.com/2026/12/23/texas-floating-solar-project-would-be-largest-in-the-u-s-by-an-order-of-magnitude/",
+   "title": "Texas floating solar project would be largest in the U.S. by an order of magnitude",
+   "source": "pv magazine USA",
+   "link": "https://pv-magazine-usa.com/2026/12/23/texas-floating-solar-project-would-be-largest-in-the-u-s-by-an-order-of-magnitude/",
+   "published": "2026-12-23",
+   "state": "Texas",
+   "fuel": "solar",
+   "found": "2026-12-24",
+   "opens": null,
+   "verdict": {
+    "call": "lead",
+    "note": "A 391 MW proposal that is part of a data center plan, with no approvals yet.",
+    "date": "2026-12-26",
+    "map": "sabine-floating"
+   },
+   "mw": 391
+  },
+  {
+   "kind": "moving",
+   "id": "https://pv-magazine-usa.com/2026/12/23/bluewave-closes-financing-for-12-solar-and-storage-projects-across-massachusetts-and-new-york/",
+   "title": "BlueWave closes financing for 12 solar and storage projects across Massachusetts and New York",
+   "source": "pv magazine USA",
+   "link": "https://pv-magazine-usa.com/2026/12/23/bluewave-closes-financing-for-12-solar-and-storage-projects-across-massachusetts-and-new-york/",
+   "published": "2026-12-23",
+   "state": "Massachusetts",
+   "fuel": "mixed",
+   "found": "2026-12-24",
+   "opens": null,
+   "verdict": {
+    "call": "lead",
+    "note": "12 small community solar projects, 54 MW, with financing closed.",
+    "date": "2026-12-26",
+    "map": "bluewave"
+   },
+   "mw": 54
+  },
+  {
+   "kind": "moving",
+   "id": "https://www.utilitydive.com/news/texas-approves-amazon-vistra-nuclear-co-location-deal/886468/",
+   "title": "Texas approves Amazon-Vistra nuclear co-location deal",
+   "source": "Utility Dive",
+   "link": "https://www.utilitydive.com/news/texas-approves-amazon-vistra-nuclear-co-location-deal/886468/",
+   "published": "2026-12-22",
+   "state": "Texas",
+   "fuel": "nuclear",
+   "found": "2026-12-24",
+   "opens": null,
+   "verdict": {
+    "call": "lead",
+    "note": "Up to 1.2 GW from Comanche Peak for Amazon data centers. The plant is already running.",
+    "date": "2026-12-26",
+    "map": "comanche-amazon"
+   },
+   "mw": 1200
+  }
+ ]
+}

@@ -2,6 +2,8 @@
 
 Compares public sources with scan/state.json, then writes what changed to report.md (first line is the title).
 No report.md means nothing changed. The exit code is 1 if a source could not be read.
+Every lead also goes into leads.json, which the Leads page of the site shows. A lead keeps its verdict
+(set by hand after checking it) for as long as it stays in the file.
 """
 import datetime as dt
 import html
@@ -19,6 +21,8 @@ from email.utils import parsedate_to_datetime
 
 STATE = pathlib.Path(__file__).with_name("state.json")
 REPORT = pathlib.Path("report.md")
+LEADS = STATE.parent.parent / "leads.json"
+KEEP_DAYS = 90  # leads older than this leave leads.json
 MIN_MW = 20
 SLIP_MONTHS = 6
 LINES = 60  # per section, so the issue stays readable and under GitHub's size limit
@@ -74,6 +78,35 @@ def months(date):
     return int(date[:4]) * 12 + int(date[5:7])
 
 
+def size(text):
+    """The first size stated in megawatts or gigawatts, such as "1.3 GW" or "29-MW". MWh does not count."""
+    found = re.search(r"(\d[\d,]*(?:\.\d+)?)\s*-?\s*(GW|MW)(?![a-z])", text or "", re.I)
+    if not found:
+        return None
+    mw = float(found[1].replace(",", "")) * (1000 if found[2].upper() == "GW" else 1)
+    return round(mw, 1)
+
+
+def state_of(text):
+    found = re.search(rf"\b({STATES})\b", text or "")
+    return found[1] if found else None
+
+
+FUEL_WORDS = [("battery", r"batter|BESS|storage"), ("solar", r"solar"), ("wind", r"wind"), ("nuclear", r"nuclear|SMR"),
+              ("gas", r"natural gas|gas plant|combustion turbine|combined cycle"), ("hydro", r"hydro"), ("geothermal", r"geothermal"), ("coal", r"coal")]
+
+
+def fuel_of(text):
+    """One word for the kind of power, from a title or a technology name. Several kinds read as "mixed"."""
+    kinds = [name for name, words in FUEL_WORDS if re.search(words, text or "", re.I)]
+    return kinds[0] if len(kinds) == 1 else ("mixed" if kinds else "other")
+
+
+def lead(kind, line, **fields):
+    """One lead: its line in the report and its record in leads.json."""
+    return {"line": line, "kind": kind, **fields}
+
+
 # Federal list (EIA-860M), once a month
 
 def sheet(book, name):
@@ -105,6 +138,10 @@ def read_eia(data):
         status = re.match(r"\((\w+)\)", r["Status"])[1]
         date = f"{r['Planned Operation Year']}-{int(r['Planned Operation Month']):02}"
         p = planned.setdefault(r["Plant ID"], {"name": r["Plant Name"], "place": f"{r['County']}, {r['Plant State']}", "owner": r["Entity Name"], "tech": [], "mw": 0, "status": status, "date": date})
+        try:
+            p.setdefault("at", [round(float(r["Longitude"]), 5), round(float(r["Latitude"]), 5)])
+        except (KeyError, ValueError):
+            pass
         p["mw"] = round(p["mw"] + float(r["Nameplate Capacity (MW)"]), 1)
         p["date"] = max(p["date"], date)
         p["status"] = min(p["status"], status, key=order.index)
@@ -117,8 +154,12 @@ def read_eia(data):
 
 
 def compare_eia(old, new):
-    def line(p, note):
-        return f"{clean(p['name'])}: {p['mw']:g} MW {clean(' and '.join(p['tech']).lower())}, {clean(p['place'])}. {note} Owner: {clean(p['owner']).rstrip('.')}."
+    def found(key, p, kind, note):
+        text = f"{clean(p['name'])}: {p['mw']:g} MW {clean(' and '.join(p['tech']).lower())}, {clean(p['place'])}. {note} Owner: {clean(p['owner']).rstrip('.')}."
+        county, _, st = p["place"].rpartition(", ")
+        return p["mw"], lead(kind, text, id=f"eia-{key}-{kind}", title=p["name"], detail=f"{note} Owner: {p['owner'].rstrip('.')}.",
+                             source="Federal generator list (EIA-860M)", link=EIA, state=st, county=county, mw=p["mw"],
+                             fuel=fuel_of(" ".join(p["tech"])), at=p.get("at"))
 
     fresh, slipped, gone = [], [], []
     for key, p in new["planned"].items():
@@ -126,14 +167,14 @@ def compare_eia(old, new):
         if p["mw"] < MIN_MW:
             continue
         if not before:
-            fresh.append((p["mw"], line(p, f"Due {p['date']}, {STATUS[p['status']]}.")))
+            fresh.append(found(key, p, "federal-new", f"Due {p['date']}, {STATUS[p['status']]}."))
         elif p["status"] in ("P", "L", "T") and months(p["date"]) - months(before["date"]) >= SLIP_MONTHS:
-            slipped.append((p["mw"], line(p, f"Opening moved from {before['date']} to {p['date']}, {STATUS[p['status']]}.")))
+            slipped.append(found(key, p, "federal-slip", f"Opening moved from {before['date']} to {p['date']}, {STATUS[p['status']]}."))
     for key in set(new["cancelled"]) - set(old["cancelled"]):
         p = old["planned"].get(key)
         if p and key not in new["planned"] and p["mw"] >= MIN_MW:
-            gone.append((p["mw"], line(p, f"Was due {p['date']}.")))
-    return {name: [text for _, text in sorted(found, reverse=True)] for name, found in {
+            gone.append(found(key, p, "federal-cancel", f"Was due {p['date']}."))
+    return {name: [item for _, item in sorted(items, key=lambda pair: pair[0], reverse=True)] for name, items in {
         "New on the federal list": fresh, "Opening date slipped": slipped, "Cancelled or postponed": gone}.items()}
 
 
@@ -168,7 +209,14 @@ def scan_ny(state):
         before = old.get(key) if old else r["project_status"]
         if before != r["project_status"]:
             change = f"was {before}, now {r['project_status']}" if before else f"new, {r['project_status']}"
-            found["New York contract list"].append(clean(f"{r['project_name']}: {r.get('new_renewable_capacity_mw', '?')} MW {r.get('renewable_technology', '')}, {r.get('county_province', '')}. Status: {change}. Developer: {r.get('developer_name', 'not given')}."))
+            text = f"{r['project_name']}: {r.get('new_renewable_capacity_mw', '?')} MW {r.get('renewable_technology', '')}, {r.get('county_province', '')}. Status: {change}. Developer: {r.get('developer_name', 'not given')}."
+            try:
+                mw = float(r.get("new_renewable_capacity_mw"))
+            except (TypeError, ValueError):
+                mw = None
+            found["New York contract list"].append(lead("ny", clean(text), id=f"ny-{key}", title=r["project_name"],
+                detail=f"Status: {change}. Developer: {r.get('developer_name', 'not given')}.", source="New York State contract list",
+                link=NY_PAGE, state="NY", county=r.get("county_province"), mw=mw, fuel=fuel_of(r.get("renewable_technology", ""))))
     state["ny"] = new
     return found
 
@@ -195,19 +243,53 @@ def scan_feed(name, url, state, now):
         section = sort_news(title, item.findtext("description") or "")
         if section and address.startswith("https://") and address not in seen and now - date < dt.timedelta(days=7):
             seen[address] = f"{date:%Y-%m-%d}"
-            found.setdefault(section, []).append(f"{link(title, address)}, {name}, {date.day} {date:%B}")
+            about = " ".join(re.sub(r"<[^>]+>", " ", html.unescape(item.findtext("description") or "")).split())
+            text = html.unescape(title)
+            found.setdefault(section, []).append(lead("trouble" if section == "News: possible trouble" else "moving",
+                f"{link(title, address)}, {name}, {date.day} {date:%B}", id=address, title=text, detail=about[:280],
+                source=name, link=address, published=f"{date:%Y-%m-%d}", state=state_of(f"{text} {about}"),
+                mw=size(text) or size(about), fuel=fuel_of(text)))
     return found
 
 
 def write_report(found, failed, now):
-    sections = [f"## {name} ({len(lines)})\n\n" + "\n".join(f"- {text}" for text in lines[:LINES]) + (f"\n- And {len(lines) - LINES} more, smaller ones." if len(lines) > LINES else "") for name, lines in found.items() if lines]
+    sections = [f"## {name} ({len(lines)})\n\n" + "\n".join(f"- {item['line']}" for item in lines[:LINES]) + (f"\n- And {len(lines) - LINES} more, smaller ones." if len(lines) > LINES else "") for name, lines in found.items() if lines]
     if not sections:
         return None
     total = sum(map(len, found.values()))
-    notes = f"Sources: [federal list]({EIA}), [New York State list]({NY_PAGE}) and {len(FEEDS)} energy news feeds. Found by keyword and by comparing lists. Nobody has checked these yet, and nothing here is on the map."
+    notes = f"Sources: [federal list]({EIA}), [New York State list]({NY_PAGE}) and {len(FEEDS)} energy news feeds. Found by keyword and by comparing lists. Nobody has checked these yet. They are on the site's Leads page, marked as not checked."
     if failed:
         notes += f"\n\nCould not be read today: {', '.join(failed)}."
     return f"Daily scan, {now.day} {now:%B %Y}: {total} to check\n\n" + "\n\n".join(sections + [notes]) + "\n"
+
+
+def opens(url):
+    """Whether a news link still opens. None when the site refuses automated readers, which says nothing about the story."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=FEED_HEADERS), timeout=20) as reply:
+            return reply.status < 400
+    except OSError as error:
+        code = getattr(error, "code", None)
+        return False if code in (404, 410) else None
+
+
+def update_leads(old, found, now, check=opens):
+    """Adds today's leads to the ones already kept. A lead that is already there keeps its record and verdict."""
+    today = f"{now:%Y-%m-%d}"
+    cutoff = f"{now - dt.timedelta(days=KEEP_DAYS):%Y-%m-%d}"
+    kept = [item for item in old if item["found"] >= cutoff]
+    known = {item["id"] for item in kept}
+    for items in found.values():
+        for item in items:
+            if item["id"] in known:
+                continue
+            known.add(item["id"])
+            record = {key: value for key, value in item.items() if key != "line" and value not in (None, "")}
+            record["found"] = today
+            record["opens"] = check(item["link"]) if item["kind"] in ("trouble", "moving") else True
+            record["verdict"] = None
+            kept.append(record)
+    return sorted(kept, key=lambda item: (item["found"], item.get("mw") or 0), reverse=True)
 
 
 def main():
@@ -225,6 +307,9 @@ def main():
         except Exception as error:  # one broken source must not stop the others
             failed.append(name)
             print(f"::warning::{name}: {error!r}")
+    old_leads = json.loads(LEADS.read_text())["leads"] if LEADS.exists() else []
+    leads = update_leads(old_leads, found, now)
+    LEADS.write_text(json.dumps({"updated": f"{now:%Y-%m-%d}", "failed": failed, "leads": leads}, ensure_ascii=True, indent=1) + "\n")
     REPORT.unlink(missing_ok=True)
     report = write_report(found, failed, now)
     if report:

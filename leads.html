@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily scan leads | Grid</title>
+  <meta name="description" content="Every lead the daily scan finds on US power projects, and what checking it showed.">
+  <script>(()=>{let s;try{s=localStorage.getItem('grid-ohio-theme')}catch{}document.documentElement.dataset.theme=['light','dark'].includes(s)?s:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})();</script>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="leads.css">
+</head>
+<body>
+  <header>
+    <span class="wordmark">GRID</span>
+    <nav class="actions">
+      <a href="./">Plant map</a>
+      <a href="./#stalled">Stalled</a>
+      <a href="sites.html">Sites</a>
+      <button type="button" id="theme"></button>
+    </nav>
+  </header>
+
+  <main class="leads">
+    <h1 id="updated">Daily scan leads</h1>
+    <p class="big" id="big"></p>
+    <p class="summary" id="line" role="status">Loading leads…</p>
+    <div class="pick" id="kinds" role="group" aria-label="Show"></div>
+    <div id="days"></div>
+    <p class="note">Each morning a scan reads the federal generator list, New York's contract list and six energy news feeds, and adds what it finds here. The scan only sorts by keyword. A lead is checked by reading its source and a second one. Real projects go on the Stalled map, as a stalled project when they fit and as a scan lead otherwise.</p>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="leads.js"></script>
+</body>
+</html>
